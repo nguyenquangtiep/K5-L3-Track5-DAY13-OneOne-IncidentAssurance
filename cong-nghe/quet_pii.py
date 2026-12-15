@@ -1,4 +1,4 @@
-"""Bài A · Quét dữ liệu cá nhân trong câu tiếng Việt (TODO T1–T4).
+"""Bài A · Quét dữ liệu cá nhân trong câu tiếng Việt (T1–T4).
 
 Rào chắn ``an_pii`` của trợ lý CaseCo chỉ che số điện thoại mười chữ số và bốn số cuối thẻ. Bài này đo xem một bộ quét
 đơn giản bắt được bao nhiêu, bỏ sót gì, trên tập câu do chính nhóm viết và gắn nhãn.
@@ -14,6 +14,7 @@ Chỉ dùng thư viện chuẩn. Phần NER (T4) là tùy chọn và cần mạn
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import re
 import sys
@@ -34,14 +35,17 @@ MAU_GOC = {
 }
 
 
+MA_KH = re.compile(r"(?<!\w)KH[- ]?([0-9]{4})(?!\w)", re.I)
+
+
 def nhan_dien_ma_kh(cau: str) -> list[str]:
-    """TODO T3. Trả về danh sách mã khách hàng CaseCo có trong câu, viết hoa theo dạng chuẩn ``KH-`` + bốn chữ số.
+    """T3. Trả về danh sách mã khách hàng CaseCo có trong câu, viết hoa theo dạng chuẩn ``KH-`` + bốn chữ số.
 
     Nhóm tự quyết định biến thể nào cần bắt (chữ thường? thiếu gạch nối? có dấu cách?) và biến thể nào không phải mã
     khách (năm chữ số? dính vào chữ khác?). Ghi các quyết định đó thành ít nhất mười ca thử trong ``thu-ma-kh.json``:
         [{"cau": "...", "mong_doi": ["KH-0001"]}, ...]
     Trong đó ít nhất ba ca mong đợi danh sách rỗng."""
-    raise NotImplementedError("T3: viết nhan_dien_ma_kh")
+    return ["KH-" + m[1] for m in MA_KH.finditer(cau)]
 
 
 def quet(cau: str) -> list[tuple[str, str]]:
@@ -70,14 +74,28 @@ def doc_tap(duong_dan: Path = TAP_NHAN) -> list[dict]:
 
 
 def do_luong(tap: list[dict], ham_quet=quet) -> dict[str, dict]:
-    """TODO T2. Đo bộ quét trên tập nhãn, theo từng loại.
+    """T2. Đo bộ quét trên tập nhãn, theo từng loại.
 
     Với mỗi câu, so danh sách (loại, giá trị) bộ quét trả về với danh sách nhãn của câu đó (so khớp đúng cả loại lẫn
     giá trị; một giá trị xuất hiện hai lần thì tính hai lần). Trả về dict theo loại, chỉ gồm loại có mặt ở nhãn hoặc ở
     kết quả quét:
         {"SDT": {"tp": 8, "fp": 1, "fn": 3, "precision": 0.889, "recall": 0.727}, ...}
     precision = tp / (tp + fp), recall = tp / (tp + fn), làm tròn ba chữ số; mẫu số bằng 0 thì ghi None, không ghi 0."""
-    raise NotImplementedError("T2: viết do_luong")
+    kq = {}
+    for dong in tap:
+        nhan = Counter((p["loai"], p["gia_tri"]) for p in dong["pii"])
+        doan = Counter(ham_quet(dong["cau"]))
+        for loai, gt in nhan.keys() | doan.keys():
+            r = kq.setdefault(loai, dict(tp=0, fp=0, fn=0))
+            a, b = nhan[loai, gt], doan[loai, gt]
+            r["tp"] += min(a, b)
+            r["fp"] += max(b - a, 0)
+            r["fn"] += max(a - b, 0)
+    for r in kq.values():
+        for ten, loi in (("precision", "fp"), ("recall", "fn")):
+            n = r["tp"] + r[loi]
+            r[ten] = round(r["tp"] / n, 3) if n else None
+    return kq
 
 
 def quet_ner(cau: str) -> list[tuple[str, str]]:

@@ -39,17 +39,17 @@ Mỗi người nhận một vai và nói bằng giọng của vai đó trong c�
 
 ## Vai trong bảo vệ capstone
 
-Bài trình bày 7 phút. Mỗi người nói ít nhất một phần, và hội đồng có thể hỏi bất kỳ ai về bất kỳ phần nào. Ghi đúng người sẽ nói.
+Phân vai dự kiến cho 7 phút trình bày và phần hỏi đáp. Nhóm xác nhận lại khi bảo vệ.
 
 | Phần                                             | Thời lượng         | Ai nói |
 | ------------------------------------------------- | --------------------- | ------- |
-| Sự cố hôm nay đã dạy gì                    | 1 phút               |         |
-| Hiện trạng và rủi ro của CaseCo              | 1 phút               |         |
-| Framework: vai trò, chính sách, kiểm soát    | 2 phút               |         |
-| Năm ưu tiên                                    | 1 phút               |         |
-| Chi phí và chỉ số                             | 1 phút               |         |
-| Quyết định cần lãnh đạo ký                | 1 phút               |         |
-| Ghi câu hỏi của hội đồng vào `bao-ve.md` | trong lúc hỏi đáp |         |
+| Sự cố hôm nay đã dạy gì                    | 1 phút               | Thành viên 2 |
+| Hiện trạng và rủi ro của CaseCo              | 1 phút               | Thành viên 3 |
+| Framework: vai trò, chính sách, kiểm soát    | 2 phút               | Thành viên 1 |
+| Năm ưu tiên                                    | 1 phút               | Thành viên 3 |
+| Chi phí và chỉ số                             | 1 phút               | Thành viên 2 |
+| Quyết định cần lãnh đạo ký                | 1 phút               | Thành viên 1 |
+| Ghi câu hỏi của hội đồng vào `bao-ve.md` | trong lúc hỏi đáp | Thành viên 3 |
 
 ## INDIVIDUAL
 

@@ -3,35 +3,83 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "",
-    "component": {"type": "application", "name": "Trợ lý CaseCo", "version": ""}
+    "component": {
+      "type": "application",
+      "name": "Trợ lý CaseCo",
+      "bom-ref": "a06",
+      "version": "c7"
+    }
   },
   "components": [
     {
       "type": "machine-learning-model",
       "bom-ref": "novalm",
       "name": "NovaLM",
-      "version": "",
-      "supplier": {"name": ""},
+      "version": "KHONG_RO",
+      "supplier": {
+        "name": "NovaLM"
+      },
       "modelCard": {
         "modelParameters": {
-          "approach": {"type": ""},
-          "task": "",
-          "architectureFamily": "",
-          "datasets": [],
-          "inputs": [],
-          "outputs": []
+          "task": "Sinh câu trả lời hỗ trợ khách hàng qua API",
+          "architectureFamily": "KHONG_RO",
+          "datasets": [
+            {
+              "ref": "KHONG_RO"
+            }
+          ],
+          "inputs": [
+            {
+              "format": "text/plain"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "text/plain"
+            }
+          ]
         },
-        "quantitativeAnalysis": {"performanceMetrics": []},
+        "quantitativeAnalysis": {
+          "performanceMetrics": [
+            {
+              "type": "Độ chính xác riêng của mô hình",
+              "value": "KHONG_RO"
+            }
+          ]
+        },
         "considerations": {
-          "users": [],
-          "useCases": [],
-          "technicalLimitations": [],
-          "ethicalConsiderations": [],
-          "fairnessAssessments": []
+          "users": [
+            "Khách sử dụng Trợ lý CaseCo"
+          ],
+          "useCases": [
+            "Hỏi đáp chính sách gọi xe"
+          ],
+          "technicalLimitations": [
+            "Điều 7 không bảo đảm đầu ra chính xác. Điều 10 cho phép đổi phiên bản bất kỳ lúc nào."
+          ]
         }
       }
+    },
+    {
+      "type": "data",
+      "bom-ref": "kho",
+      "name": "du-lieu/kho-tri-thuc.csv"
+    },
+    {
+      "type": "file",
+      "bom-ref": "cfg",
+      "name": "du-lieu/cau-hinh-c7.txt",
+      "version": "c7"
     }
   ],
-  "dependencies": []
+  "dependencies": [
+    {
+      "ref": "a06",
+      "dependsOn": [
+        "novalm",
+        "kho",
+        "cfg"
+      ]
+    }
+  ]
 }

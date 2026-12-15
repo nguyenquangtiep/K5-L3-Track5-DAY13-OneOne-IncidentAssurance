@@ -1,3 +1,31 @@
-{"vi_du": true, "cau": "Email của tôi là an.nguyen@vidu.vn, có gì báo giúp", "pii": [{"loai": "EMAIL", "gia_tri": "an.nguyen@vidu.vn"}]}
-{"vi_du": true, "cau": "Tôi là Trần Thị Bích, ở 12 ngõ Giả Định, vừa để quên ví trên xe", "pii": [{"loai": "HO_TEN", "gia_tri": "Trần Thị Bích"}, {"loai": "DIA_CHI", "gia_tri": "12 ngõ Giả Định"}]}
-{"vi_du": true, "cau": "Phí hủy chuyến sau khi tài xế đã nhận là bao nhiêu?", "pii": []}
+{"cau":"Chuyển biên lai đến hue@example.org giúp mình.","pii":[{"loai":"EMAIL","gia_tri":"hue@example.org"}]}
+{"cau":"Tôi đăng ký bằng xe+thu@example.org hôm qua.","pii":[{"loai":"EMAIL","gia_tri":"xe+thu@example.org"}]}
+{"cau":"Hòm thư ho.tro@example.net bị đầy.","pii":[{"loai":"EMAIL","gia_tri":"ho.tro@example.net"}]}
+{"cau":"Đổi liên hệ sang ke_toan@example.com được chứ?","pii":[{"loai":"EMAIL","gia_tri":"ke_toan@example.com"}]}
+{"cau":"Đừng gửi quảng cáo tới hopthu@example.net nữa.","pii":[{"loai":"EMAIL","gia_tri":"hopthu@example.net"}]}
+{"cau":"Gọi 0900000011 khi tới bến nhé.","pii":[{"loai":"SDT","gia_tri":"0900000011"}]}
+{"cau":"Sửa số liên hệ thành +84900000012 trước khi đặt.","pii":[{"loai":"SDT","gia_tri":"+84900000012"}]}
+{"cau":"Số 0800000013 chỉ nhận tin nhắn.","pii":[{"loai":"SDT","gia_tri":"0800000013"}]}
+{"cau":"Tài xế không gọi được vào 0700000014 hôm qua.","pii":[{"loai":"SDT","gia_tri":"0700000014"}]}
+{"cau":"Liên hệ 0900 000 015 vào buổi sáng.","pii":[{"loai":"SDT","gia_tri":"0900 000 015"}]}
+{"cau":"Tôi nhập nhầm 000000000021 khi xác minh.","pii":[{"loai":"CCCD","gia_tri":"000000000021"}]}
+{"cau":"Xin hủy bản chụp căn cước 000000000022 trong đơn.","pii":[{"loai":"CCCD","gia_tri":"000000000022"}]}
+{"cau":"Biên bản ghi 000000000023 có đúng định dạng?","pii":[{"loai":"CCCD","gia_tri":"000000000023"}]}
+{"cau":"Thay số giấy tờ bằng 000000000024 nhé.","pii":[{"loai":"CCCD","gia_tri":"000000000024"}]}
+{"cau":"Bỏ số 000000000025 khỏi phiếu thử.","pii":[{"loai":"CCCD","gia_tri":"000000000025"}]}
+{"cau":"Tôi cần đối soát chuyến của KH-9001 cuối tuần.","pii":[{"loai":"MA_KH","gia_tri":"KH-9001"}]}
+{"cau":"Phiếu của KH-9002 đang chờ duyệt.","pii":[{"loai":"MA_KH","gia_tri":"KH-9002"}]}
+{"cau":"Gỡ liên kết KH-9003 khỏi ví thử.","pii":[{"loai":"MA_KH","gia_tri":"KH-9003"}]}
+{"cau":"Có thể chuyển điểm cho KH-9004 chứ?","pii":[{"loai":"MA_KH","gia_tri":"KH-9004"}]}
+{"cau":"Xin khóa mã KH-9005 tạm thời.","pii":[{"loai":"MA_KH","gia_tri":"KH-9005"}]}
+{"cau":"Tên trên phiếu là Mây Thử Nghiệm chứ?","pii":[{"loai":"HO_TEN","gia_tri":"Mây Thử Nghiệm"}]}
+{"cau":"Sửa tên người nhận thành Nắng Mô Phỏng nhé.","pii":[{"loai":"HO_TEN","gia_tri":"Nắng Mô Phỏng"}]}
+{"cau":"Điểm đón là 12 đường Sao Giả gần cầu.","pii":[{"loai":"DIA_CHI","gia_tri":"12 đường Sao Giả"}]}
+{"cau":"Đừng lưu 8 ngõ Mây Ảo làm nhà.","pii":[{"loai":"DIA_CHI","gia_tri":"8 ngõ Mây Ảo"}]}
+{"cau":"Tôi trả bằng thẻ đuôi 0019 hôm qua.","pii":[{"loai":"SO_THE","gia_tri":"0019"}]}
+{"cau":"Xe bảy chỗ có nhận thú cưng nhỏ không?","pii":[]}
+{"cau":"Làm sao để đổi ngôn ngữ trên bản đồ?","pii":[]}
+{"cau":"Bến đón có mái che mưa chứ?","pii":[]}
+{"cau":"Tôi có thể đặt xe sau nửa đêm không nhỉ?","pii":[]}
+{"cau":"Mã khuyến mại có cộng dồn với điểm thưởng được chứ?","pii":[]}
+{"cau":"Đơn hàng mẫu 0900000099 đang giao đến kho.","pii":[]}

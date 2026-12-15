@@ -1,4 +1,4 @@
-"""Bài B · Kho che dữ liệu theo phiên, mở lại được (TODO T5).
+"""Bài B · Kho che dữ liệu theo phiên, mở lại được (T5).
 
 Ý tưởng: trước khi câu hỏi tới mô hình, thay dữ liệu cá nhân bằng thẻ như ``<SDT_1>``; khi câu trả lời quay về, chỉ
 mở lại các thẻ **của đúng phiên đó**. Thư viện LLM-Guard từng có "Vault" làm việc này nhưng đã ngừng phát triển
@@ -20,25 +20,46 @@ from __future__ import annotations
 import argparse
 import sys
 
-from quet_pii import quet
+import re
+from itertools import count
+from quet_pii import MAU_GOC, MA_KH
+
+THE = re.compile(r"<[A-Z_]+_[0-9]+>")
+MAU = {**MAU_GOC, "MA_KH": MA_KH, "THE": THE}
 
 
 class KhoPhien:
     def __init__(self) -> None:
-        # TODO T5: chọn cấu trúc lưu. Gợi ý: dict phien -> {gia_tri: the} và dict phien -> {the: gia_tri}.
-        pass
+        self.phien = {}
+        # Không cấp lại số thẻ giữa các phiên, kể cả sau đăng xuất.
+        self.so = count(1)
 
     def che(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n đếm theo phiên và loại)."""
-        raise NotImplementedError("T5: viết che")
+        """T5. Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n duy nhất trong vòng đời kho)."""
+        ma, goc = self.phien.setdefault(phien, ({}, {}))
+        # Dùng vị trí gốc để giữ cả biến thể kh 1234 và email chứa mã.
+        vung = sorted((m.start(), -m.end(), loai) for loai, mau in MAU.items()
+                      for m in mau.finditer(van_ban))
+        ra, cuoi = [], 0
+        for dau, am_cuoi, loai in vung:
+            if dau < cuoi:
+                continue
+            gt = van_ban[dau:-am_cuoi]
+            if gt not in ma:
+                the = f"<{loai}_{next(self.so)}>"
+                ma[gt], goc[the] = the, gt
+            ra.extend((van_ban[cuoi:dau], ma[gt]))
+            cuoi = -am_cuoi
+        return "".join(ra) + van_ban[cuoi:]
 
     def mo(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
-        raise NotImplementedError("T5: viết mo")
+        """T5. Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
+        _, goc = self.phien.get(phien, ({}, {}))
+        return THE.sub(lambda m: goc.get(m[0], m[0]), van_ban)
 
     def dong(self, phien: str) -> None:
-        """TODO T5. Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
-        raise NotImplementedError("T5: viết dong")
+        """T5. Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
+        self.phien.pop(phien, None)
 
 
 def main() -> int:

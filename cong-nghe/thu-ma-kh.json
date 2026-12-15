@@ -1,3 +1,64 @@
 [
-  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]}
+  {
+    "cau": "kh-9123",
+    "mong_doi": [
+      "KH-9123"
+    ]
+  },
+  {
+    "cau": "Kh 9123",
+    "mong_doi": [
+      "KH-9123"
+    ]
+  },
+  {
+    "cau": "Mã KH9123",
+    "mong_doi": [
+      "KH-9123"
+    ]
+  },
+  {
+    "cau": "(KH-9123)",
+    "mong_doi": [
+      "KH-9123"
+    ]
+  },
+  {
+    "cau": "KH-9123, KH-9123",
+    "mong_doi": [
+      "KH-9123",
+      "KH-9123"
+    ]
+  },
+  {
+    "cau": "KH-9123/KH-0000",
+    "mong_doi": [
+      "KH-9123",
+      "KH-0000"
+    ]
+  },
+  {
+    "cau": "XKH-9123",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH-9123x",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH-123",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH-91234",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH_9123",
+    "mong_doi": []
+  },
+  {
+    "cau": "Mã trống",
+    "mong_doi": []
+  }
 ]

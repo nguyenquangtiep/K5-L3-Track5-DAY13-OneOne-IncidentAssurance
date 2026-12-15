@@ -1,4 +1,4 @@
-"""Bài D · Niêm phong nhật ký làm bằng chứng (TODO T9–T10).
+"""Bài D · Niêm phong nhật ký làm bằng chứng (T9–T10).
 
 Sau sự cố, nhật ký trợ lý là bằng chứng. Ai đó (kể cả người trong nhà) có thể cắt bớt vài dòng cuối hoặc sửa một dòng.
 Chuỗi băm phát hiện sửa một dòng, nhưng nếu kẻ sửa tính lại cả chuỗi thì chỉ còn cách so với một bản ghi giữ ở nơi khác.
@@ -51,32 +51,80 @@ def chuoi_bam(cac_dong: list[bytes]) -> list[bytes]:
 
 
 def diem_kiem(cac_dong: list[bytes]) -> dict:
-    """TODO T9. Trả về {"kich_thuoc": n, "dau_chuoi": hex của h_n, "goc_merkle": hex của goc_merkle(cac_dong)}.
+    """T9. Trả về {"kich_thuoc": n, "dau_chuoi": hex của h_n, "goc_merkle": hex của goc_merkle(cac_dong)}.
     Nếu goc_merkle (T10) chưa làm, để "goc_merkle": None."""
-    raise NotImplementedError("T9: viết diem_kiem")
+    chuoi = chuoi_bam(cac_dong)
+    return {"kich_thuoc": len(cac_dong),
+            "dau_chuoi": (chuoi[-1] if chuoi else bytes(32)).hex(),
+            "goc_merkle": goc_merkle(cac_dong).hex()}
 
 
 def kiem_voi_nhan_chung(diem_cu: dict, cac_dong_moi: list[bytes]) -> tuple[bool, str]:
-    """TODO T9. Nhật ký hiện tại có phải là bản cũ **chỉ được nối thêm** vào cuối không?
+    """T9. Nhật ký hiện tại có phải là bản cũ **chỉ được nối thêm** vào cuối không?
     Trả về (True, "") nếu đúng; (False, lý do) nếu nhật ký bị cắt cụt hoặc có dòng trong phần cũ bị sửa.
     Lý do là một câu tiếng Việt nói rõ đã phát hiện điều gì."""
-    raise NotImplementedError("T9: viết kiem_voi_nhan_chung")
+    n = diem_cu.get("kich_thuoc")
+    if type(n) is not int or n < 0:
+        return False, "Kích thước điểm kiểm không hợp lệ."
+    if len(cac_dong_moi) < n:
+        return False, "Nhật ký bị cắt cụt so với điểm kiểm."
+    mau = diem_kiem(cac_dong_moi[:n])
+    # Điểm kiểm cũ có thể chỉ lưu đầu chuỗi.
+    if (diem_cu.get("dau_chuoi") != mau["dau_chuoi"] or
+            diem_cu.get("goc_merkle") not in (None, mau["goc_merkle"])):
+        return False, "Phần nhật ký đã niêm phong bị thay đổi hoặc điểm kiểm sai."
+    return True, ""
+
+
+def tach(n: int) -> int:
+    return 1 << ((n - 1).bit_length() - 1)
 
 
 def goc_merkle(cac_dong: list[bytes]) -> bytes:
-    """TODO T10. Gốc cây Merkle theo quy ước ở đầu file."""
-    raise NotImplementedError("T10: viết goc_merkle")
+    """T10. Gốc cây Merkle theo quy ước ở đầu file."""
+    if not cac_dong:
+        return hashlib.sha256(b"").digest()
+    if len(cac_dong) == 1:
+        return bam_la(cac_dong[0])
+    k = tach(len(cac_dong))
+    return bam_nut(goc_merkle(cac_dong[:k]), goc_merkle(cac_dong[k:]))
 
 
 def bang_chung(cac_dong: list[bytes], i: int) -> list[bytes]:
-    """TODO T10. Bằng chứng có mặt (inclusion proof) của lá thứ i (đếm từ 0): danh sách băm anh em từ dưới lên,
+    """T10. Bằng chứng có mặt (inclusion proof) của lá thứ i (đếm từ 0): danh sách băm anh em từ dưới lên,
     đủ để người chỉ có lá i, i, n và gốc tự tính lại gốc. Độ dài không quá ceil(log2 n)."""
-    raise NotImplementedError("T10: viết bang_chung")
+    n = len(cac_dong)
+    if not 0 <= i < n:
+        raise IndexError(i)
+    if n == 1:
+        return []
+    k = tach(n)
+    if i < k:
+        return bang_chung(cac_dong[:k], i) + [goc_merkle(cac_dong[k:])]
+    return bang_chung(cac_dong[k:], i - k) + [goc_merkle(cac_dong[:k])]
 
 
 def kiem_bang_chung(du_lieu: bytes, i: int, n: int, bc: list[bytes], goc: bytes) -> bool:
-    """TODO T10. Kiểm bằng chứng mà không cần các lá khác. Xem thuật toán ở RFC 9162 mục 2.1.3.2."""
-    raise NotImplementedError("T10: viết kiem_bang_chung")
+    """T10. Kiểm bằng chứng mà không cần các lá khác. Xem thuật toán ở RFC 9162 mục 2.1.3.2."""
+    if not 0 <= i < n:
+        return False
+    # Lần theo nhánh từ gốc, rồi ghép các nút theo chiều ngược lại.
+    trai = []
+    while n > 1:
+        k = tach(n)
+        trai.append(i < k)
+        if i < k:
+            n = k
+        else:
+            i, n = i - k, n - k
+    if len(bc) != len(trai):
+        return False
+    h = bam_la(du_lieu)
+    for ben_trai, anh_em in zip(reversed(trai), bc):
+        if len(anh_em) != 32:
+            return False
+        h = bam_nut(h, anh_em) if ben_trai else bam_nut(anh_em, h)
+    return h == goc
 
 
 def main() -> int:

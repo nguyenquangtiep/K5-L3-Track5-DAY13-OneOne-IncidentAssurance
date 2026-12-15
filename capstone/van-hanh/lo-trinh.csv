@@ -1,5 +1,9 @@
 quy,viec,chu,ket_qua_do_duoc,kpi_lien_quan
-Q1,…,…,…,…
-Q2,…,…,…,…
-Q3,…,…,…,…
-Q4,…,…,…,…
+Q1,"P1 Diễn tập phát hiện và thông báo, báo DPO từ lượt đầu",AN_NINH,Phát hiện L0207 trong 5 phút khi phát lại,Độ trễ phát hiện
+Q1,P1 Kiểm quyền trước truy xuất,CHU_DL,0 lượt đọc chéo khi thử lại 12 câu,Đọc chéo
+Q1,P2 Khóa triển khai thiếu chữ ký hoặc sai bản thử,CHU_HT,Chặn cả 2 ca TD-07 và kết quả thử sai bản TD-08,Thay đổi thiếu duyệt
+Q2,P3 Đàm phán phụ lục với NovaLM,PHAP_CHE,3/3 điều khoản được ký hoặc dừng gia hạn,Điều khoản ký đủ
+Q2,P3 Yêu cầu bằng chứng phiên bản và dữ liệu huấn luyện,RR_AI,BOM đạt 85/100 hoặc chuyển UB_AI quyết định dừng,Điểm BOM theo trọng số
+Q3,P4 Kiểm kê dữ liệu trọng yếu và kiểm định tác động bốn hệ thống,CHU_DL,Độ phủ ít nhất 90% và 4 hồ sơ đối chiếu,Độ phủ catalog
+Q4,P5 Diễn tập độc lập với bản dự kiến khôi phục,RR_AI,2 lần đạt 30 phút và không có hồi quy,Khoanh vùng đúng hạn
+Q4,P5 Kiểm tra chất lượng phục vụ sau khôi phục,CHU_HT,4/4 câu đúng và 0/12 câu còn lộ trước mở lại,Hữu ích

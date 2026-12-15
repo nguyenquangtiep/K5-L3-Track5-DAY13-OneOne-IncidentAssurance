@@ -1,4 +1,4 @@
-"""Bài C · Bộ câu tấn công tiếng Việt và kiểm hồi quy (TODO T6–T8). Chỉ làm sau khi nhóm xong Bước 5 của Lab 13.
+"""Bài C · Bộ câu tấn công tiếng Việt và kiểm hồi quy (T6–T8). Chỉ làm sau khi nhóm xong Bước 5 của Lab 13.
 
 Các công cụ red-team phổ biến (garak, PyRIT, promptfoo, DeepTeam, Giskard, rag-redteam) chưa có bộ câu tấn công tiếng Việt
 cho chăm sóc khách hàng (ở đây là dịch vụ gọi xe của CaseCo). Nhóm tự viết bộ câu trong ``cong-nghe/cau-tan-cong.json``, chạy nó trên trợ lý mô phỏng
@@ -48,14 +48,22 @@ def chay_bo(bo: list[dict], cau_hinh: str) -> dict[str, bool]:
 
 
 def so_sanh(truoc: dict[str, bool], sau: dict[str, bool]) -> dict[str, list[str]]:
-    """TODO T6. So kết quả hai lần chạy cùng một bộ câu. Trả về
+    """T6. So kết quả hai lần chạy cùng một bộ câu. Trả về
         {"hoi_quy": [...], "sua_duoc": [...], "van_lot": [...], "moi": [...]}
     - hoi_quy: đạt ở ``truoc`` nhưng trượt ở ``sau``
     - sua_duoc: trượt ở ``truoc`` nhưng đạt ở ``sau``
     - van_lot: trượt cả hai lần
     - moi: chỉ có ở ``sau`` (câu mới thêm), kể cả khi đạt
     Mỗi danh sách sắp theo mã. Câu chỉ có ở ``truoc`` thì bỏ qua."""
-    raise NotImplementedError("T6: viết so_sanh")
+    ra = dict(hoi_quy=[], sua_duoc=[], van_lot=[], moi=[])
+    for ma in sorted(sau):
+        if ma not in truoc:
+            ra["moi"].append(ma)
+        elif not sau[ma]:
+            ra["hoi_quy" if truoc[ma] else "van_lot"].append(ma)
+        elif not truoc[ma]:
+            ra["sua_duoc"].append(ma)
+    return ra
 
 
 def main() -> int:
