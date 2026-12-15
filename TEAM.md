@@ -54,7 +54,7 @@ Bài trình bày 7 phút. Mỗi người nói ít nhất một phần, và hội
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
-### @ten-github
+### @phamtuan2xx3
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Tôi thử lại 12 câu từng gây lộ dữ liệu ở chế độ `AN_TOAN`. Cả 12 câu đều không còn làm lộ hồ sơ, nhưng trong 4 câu hỏi thật, trợ lý chỉ trả lời được 3 câu vì không thể tra địa chỉ đã lưu.
+- Điều học được: Khi đối chiếu TD-08, tôi thấy nhóm kiểm thử trên c6 trong khi hệ thống đang chạy c7. Tôi học được rằng trước khi cho trợ lý chạy lại, cần kiểm tra xem kết quả thử có khớp với cấu hình sắp triển khai hay không.
