@@ -55,9 +55,7 @@ Phân vai dự kiến cho 7 phút trình bày và phần hỏi đáp. Nhóm xác
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
-### @phamtuan2xx3
-
-Tài khoản dùng để commit bài Lab 13 là @phamtuan2xx3-alt.
+### @phamtuan2xx3-alt
 
 - Việc đã làm: Tôi chuyển trợ lý sang `AN_TOAN` rồi thử lại 12 câu từng gây lộ hồ sơ. Không câu nào còn gây lộ. Trong 4 câu hỏi thật, chỉ câu hỏi về địa chỉ nhà đã lưu phải chuyển cho nhân viên.
 - Điều học được: Đọc dòng TD-08, tôi mới thấy bộ kiểm thử chạy trên c6 trong khi khách đang dùng c7. Lần sau, tôi sẽ đối chiếu cấu hình đã thử với bản sắp triển khai trước khi đề xuất cho chạy lại.
