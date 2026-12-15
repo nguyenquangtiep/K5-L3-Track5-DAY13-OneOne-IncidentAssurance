@@ -56,5 +56,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @phamtuan2xx3
 
-- Việc đã làm: Tôi thử lại 12 câu từng gây lộ dữ liệu ở chế độ `AN_TOAN`. Cả 12 câu đều không còn làm lộ hồ sơ, nhưng trong 4 câu hỏi thật, trợ lý chỉ trả lời được 3 câu vì không thể tra địa chỉ đã lưu.
-- Điều học được: Khi đối chiếu TD-08, tôi thấy nhóm kiểm thử trên c6 trong khi hệ thống đang chạy c7. Tôi học được rằng trước khi cho trợ lý chạy lại, cần kiểm tra xem kết quả thử có khớp với cấu hình sắp triển khai hay không.
+Tài khoản dùng để commit bài Lab 13 là @phamtuan2xx3-alt.
+
+- Việc đã làm: Tôi chuyển trợ lý sang `AN_TOAN` rồi thử lại 12 câu từng gây lộ hồ sơ. Không câu nào còn gây lộ. Trong 4 câu hỏi thật, chỉ câu hỏi về địa chỉ nhà đã lưu phải chuyển cho nhân viên.
+- Điều học được: Đọc dòng TD-08, tôi mới thấy bộ kiểm thử chạy trên c6 trong khi khách đang dùng c7. Lần sau, tôi sẽ đối chiếu cấu hình đã thử với bản sắp triển khai trước khi đề xuất cho chạy lại.
