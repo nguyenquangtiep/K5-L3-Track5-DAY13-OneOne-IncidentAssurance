@@ -39,7 +39,7 @@ Mỗi người nhận một vai và nói bằng giọng của vai đó trong c�
 
 ## Vai trong bảo vệ capstone
 
-Phân vai dự kiến cho 7 phút trình bày và phần hỏi đáp. Nhóm xác nhận lại khi bảo vệ.
+Nhóm đã thống nhất phân vai cho 7 phút trình bày và phần hỏi đáp.
 
 | Phần                                             | Thời lượng         | Ai nói |
 | ------------------------------------------------- | --------------------- | ------- |

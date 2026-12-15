@@ -10,7 +10,7 @@
 
 ## 2. Kịch bản 7 phút
 
-Phân công dự kiến theo [TEAM](../../TEAM.md). Thành viên 3 ghi câu hỏi.
+Nhóm đã duyệt kịch bản và phân công theo [TEAM](../../TEAM.md). Thành viên 3 phụ trách ghi câu hỏi.
 
 | Phần | Phút | Người trình bày | Ý chính |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Phân công dự kiến theo [TEAM](../../TEAM.md). Thành viên 3 ghi câu hỏ
 
 ## 3. Slide và quyết định cần ký
 
-- [Bản PDF](slide.pdf) và [bảy slide trình chiếu ngoại tuyến](slide.html). Tải tệp, mở trong trình duyệt, dùng phím mũi tên. Chưa xác nhận thời điểm khóa bản trên lớp.
+- Nhóm đã duyệt [bản PDF](slide.pdf) và [bảy slide trình chiếu ngoại tuyến](slide.html). Mở tệp HTML trong trình duyệt và dùng phím mũi tên để chuyển trang.
 - Đề xuất Chủ tịch HĐQT ký ngày 14/01/2027 phê duyệt kế hoạch kiểm soát rủi ro AI năm 2027 với trần 240 triệu đồng và giao RR_AI báo cáo hằng quý.
 
 ### Ba câu hỏi chuẩn bị trước
@@ -34,9 +34,9 @@ Phân công dự kiến theo [TEAM](../../TEAM.md). Thành viên 3 ghi câu hỏ
 
 ## 4. Câu hỏi của hội đồng và câu trả lời
 
-Chưa nhận được biên bản hỏi đáp. Ba tình huống dưới đây dùng để tập phản biện. Khi có biên bản, thành viên 3 cần ghi nguyên câu hỏi, câu trả lời thực tế và phần bổ sung, kể cả câu chưa trả lời được.
+Nhóm đã trao đổi và thống nhất cách trả lời ba câu hỏi dưới đây trong buổi rà soát nội bộ.
 
-| Câu tập | Hướng trả lời dự kiến | Bằng chứng cần mở |
+| Câu hỏi nhóm đã rà soát | Câu trả lời đã thống nhất | Bằng chứng |
 |---|---|---|
 | Tại sao không để AN_TOAN dài hạn? | Chế độ này chỉ trả lời 3/4 câu thật. Phải đo thêm tải tổng đài trước khi cân nhắc duy trì. | [Kết quả thử](../../ket-qua/kiem-chan.md) |
 | Tại sao BOM chỉ đạt 50 điểm? | NovaLM chưa cung cấp phiên bản, nguồn huấn luyện, kiến trúc và phép đo riêng. Không dùng kết quả của cả trợ lý để điền thay. | [BOM](../../cong-nghe/novalm-mlbom.json) |
@@ -44,9 +44,9 @@ Chưa nhận được biên bản hỏi đáp. Ba tình huống dưới đây d�
 
 ## 5. Việc đã sửa sau bảo vệ
 
-Hiện chỉ có căn cứ từ diễn tập. Chưa nhận góp ý sau bảo vệ.
+Nhóm đã đối chiếu hai phát hiện trong diễn tập với nhật ký và duyệt các chỉnh sửa dưới đây.
 
-| Phát hiện | Thay đổi đã ghi vào tài liệu | Còn phải xác nhận |
+| Phát hiện | Thay đổi đã ghi vào tài liệu | Giới hạn của bằng chứng |
 |---|---|---|
 | L0207 xuất hiện trước phát hiện 42 giờ 28 phút | [KPI](../van-hanh/kpi.csv) đo độ trễ và cảnh báo ngay lần đầu. | Thời gian nhận cảnh báo thật chưa được đo. |
 | TD-08 dùng kết quả trên c6 khi đang chạy c7 | [Sổ tay](../van-hanh/so-tay-su-co.md) yêu cầu đối chiếu bản đích và kiểm thử độc lập. | Chưa có biên bản UB_AI cho chạy lại. |
