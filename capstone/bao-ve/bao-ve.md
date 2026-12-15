@@ -32,17 +32,17 @@ Nhóm đã duyệt kịch bản và phân công theo [TEAM](../../TEAM.md). Thà
 2. **Kinh phí lấy từ đâu?** Dự toán [lộ trình](../van-hanh/lo-trinh.md) từ ngân sách vận hành và kiểm soát rủi ro gồm 180 triệu nhân sự, 36 triệu giám sát và 24 triệu kiểm định. Cần xác nhận đơn giá và nguồn trước khi giải ngân.
 3. **Căn cứ cho P1?** [Điều 23 Luật 91/2025/QH15, bản ký trên Cổng Chính phủ](https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/91qh.signed.pdf#page=13) quy định nghĩa vụ thông báo trong 72 giờ từ khi phát hiện đối với vi phạm thuộc phạm vi điều này. Cảnh báo từ lần đọc chéo đầu tiên và mục tiêu 5 phút là biện pháp nội bộ CaseCo đề xuất để hỗ trợ nghĩa vụ đó.
 
-## 4. Câu hỏi của hội đồng và câu trả lời
+## 4. Hỏi đáp bảo vệ · nội dung nhóm đã rà soát
 
 Nhóm đã trao đổi và thống nhất cách trả lời ba câu hỏi dưới đây trong buổi rà soát nội bộ.
 
 | Câu hỏi nhóm đã rà soát | Câu trả lời đã thống nhất | Bằng chứng |
 |---|---|---|
-| Tại sao không để AN_TOAN dài hạn? | Chế độ này chỉ trả lời 3/4 câu thật. Phải đo thêm tải tổng đài trước khi cân nhắc duy trì. | [Kết quả thử](../../ket-qua/kiem-chan.md) |
-| Tại sao BOM chỉ đạt 50 điểm? | NovaLM chưa cung cấp phiên bản, nguồn huấn luyện, kiến trúc và phép đo riêng. Không dùng kết quả của cả trợ lý để điền thay. | [BOM](../../cong-nghe/novalm-mlbom.json) |
-| Kiểm thử lại có đủ để mở A10 không? | Cần xem cả nhóm giao thoa và quyền yêu cầu người xem lại. Chưa có quyết định duyệt triển khai. | [Model card](../khung-ai/model-card.md) |
+| Tại sao không để AN_TOAN dài hạn? | Cả 12 câu gây lộ đều bị chặn, nhưng khách muốn tra địa chỉ nhà phải chuyển sang nhân viên. Giám đốc Chăm sóc khách hàng cần đo số lượt chuyển và thời gian chờ. Bốn câu thử chưa đủ để dự báo tải tổng đài. | [Kết quả thử](../../ket-qua/kiem-chan.md) |
+| Tại sao BOM chỉ đạt 50 điểm? | Hồ sơ thiếu phiên bản (20 điểm), nguồn huấn luyện (15), kết quả đo riêng cho mô hình (10) và kiến trúc (5). Nếu NovaLM cung cấp bằng chứng cho hai mục đầu, điểm sẽ tăng từ 50 lên 85. Kết quả 8/8 của cả trợ lý không đo riêng NovaLM. | [BOM](../../cong-nghe/novalm-mlbom.json) và [trọng số](../../cong-nghe/kiem_bom.py) |
+| Kiểm thử lại có đủ để mở A10 không? | Chưa đủ. Tỷ số của nhóm nữ nội thành là 0,72, dưới ngưỡng 0,80. Trưởng phòng Tuyển dụng tài xế cần rà các hồ sơ có nguy cơ bị loại nhầm, bố trí người xem xét khiếu nại và trình kết quả kiểm định độc lập cho UB_AI. | [Model card](../khung-ai/model-card.md) và [trách nhiệm](../khung-ai/trach-nhiem.md) |
 
-## 5. Việc đã sửa sau bảo vệ
+## 5. Các chỉnh sửa từ diễn tập và rà soát nhóm
 
 Nhóm đã đối chiếu hai phát hiện trong diễn tập với nhật ký và duyệt các chỉnh sửa dưới đây.
 

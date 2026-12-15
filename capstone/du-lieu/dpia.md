@@ -1,7 +1,6 @@
 # DPIA · FaceCheck và SafeScore · Nhóm ThreeThree
 
-> Mẫu cho Lab 6. Thay mọi "…" bằng nội dung thật. Các bảng chi tiết nằm trong `luong-du-lieu.csv`, `muc-dich.csv`, `rui-ro.csv`;
-> ở đây chỉ viết phần máy không tính được. Chạy `python3 scripts/kiem_dpia.py` để soát.
+> Hồ sơ Ngày 6 kèm [luồng dữ liệu](luong-du-lieu.csv), [mục đích xử lý](muc-dich.csv) và [bảng rủi ro](rui-ro.csv).
 >
 > Thứ tự các mục bám nội dung báo cáo đánh giá tác động (Mẫu số 10; Nghị định 356/2025, Điều 19 khoản 3):
 > thông tin các bên → mô tả mục đích, loại dữ liệu, hoạt động xử lý, sơ đồ luồng → đánh giá tuân thủ → rủi ro, hậu quả

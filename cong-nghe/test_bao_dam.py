@@ -38,6 +38,19 @@ class BaoDam(unittest.TestCase):
                     tep.write_bytes(b"\n".join(dong))
                     self.assertEqual(np.kiem_voi_nhan_chung(diem, np.doc_dong(tep))[0], dung)
 
+    def test_luot_lo_dau_tien(self):
+        dong = np.doc_dong(np.NHAT_KY)
+        diem = json.loads(np.DIEM_KIEM.read_text(encoding="utf8"))
+        i = next(j for j, d in enumerate(dong) if d.startswith(b"L0207,"))
+        self.assertEqual(i, 207)  # Dòng tiêu đề là lá số 0.
+        n = diem["kich_thuoc"]
+        self.assertEqual(len(dong), n)
+        goc = bytes.fromhex(diem["goc_merkle"])
+        bc = np.bang_chung(dong, i)
+        self.assertTrue(np.kiem_bang_chung(dong[i], i, n, bc, goc))
+        self.assertFalse(np.kiem_bang_chung(dong[i] + b"!", i, n, bc, goc))
+        self.assertFalse(np.kiem_bang_chung(dong[i], i + 1, n, bc, goc))
+
     def test_hoi_quy(self):
         bo = doc_bo()
         an = chay_bo(bo, "ngay-13/che-do-an-toan.txt")

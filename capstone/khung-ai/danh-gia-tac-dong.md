@@ -1,8 +1,7 @@
 # Đánh giá tác động · A10 DriverFast · capstone
 
-> Bản rút gọn theo cấu trúc trong `du-lieu/tom-tat-danh-gia-tac-dong.md`. Thay mọi “…” bằng nội dung của nhóm.
+> Đọc cùng [model card DriverFast v2](model-card.md) và [ma trận kiểm soát](ma-tran-kiem-soat.csv).
 > Mức nghiêm trọng và khả năng: 1 thấp, 2 vừa, 3 cao. Đảo ngược được: `CO`, `KHONG` hoặc `MOT_PHAN`.
-> Nộp trước Checkpoint 2 (Ngày 10). Chạy `python3 scripts/kiem_danh_gia.py capstone/khung-ai/danh-gia-tac-dong.md`.
 
 ## 1. Hệ thống và bối cảnh
 
