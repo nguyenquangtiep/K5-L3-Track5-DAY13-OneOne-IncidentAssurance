@@ -11,7 +11,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 | STT | Tên GitHub       | Họ và tên        | MSSV        | Phân công                                                                                                        |
 | --: | ----------------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
 |   1 | @nguyenquangtiep  | Nguyễn Quang Tiệp | 2A202603946 | Nhóm trưởng: tổng hợp năm bước diễn tập, thông báo, truyền thông, ghi chép và nghiệm thu Lab 13.  |
-|   2 | @phamtuan2xx3-alt | Phạm Quang Tuấn   | 2A202603871 | Điều tra nhật ký, xác định phạm vi, khoanh vùng, kiểm thử lại và đề xuất hành động khắc phục. |
+|   2 | @phamtuan2xx3-alt | Phạm Quang Tuấn   | 2A202603824 | Điều tra nhật ký, xác định phạm vi, khoanh vùng, kiểm thử lại và đề xuất hành động khắc phục. |
 |   3 | @BSFactor         | Nguyễn Nam Khánh  | 2A202603871 | Phân loại bốn báo cáo sự cố, bổ sung ba điều khoản hợp đồng và xây dựng ba KPI quản trị.        |
 
 ## Vai trong ba chu trình và Lab 13
